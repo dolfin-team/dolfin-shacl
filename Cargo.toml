@@ -22,10 +22,10 @@ oxigraph = { version = "0.5.5", default-features = false, features = ["rdf-12"] 
 oxsdatatypes = "=0.2.2"
 # sh:pattern; already in the workspace lock through oxigraph/spareval.
 regex = "1"
-rdfs-hierarchy = { version = "0.1.0" }
+rdfs-hierarchy = { version = "0.2.0" }
 dolfin-units = { version = "0.2.0", default-features = false }
 # Rule stratification and NoFixpoint; adapter for `ReasoningDataset`.
-retox = { version = "0.1.0", default-features = false }
+retox = { version = "0.2.0", default-features = false }
 # SHACL-AF: same pins as retox.
 spareval = { version = "0.2.4", features = ["sparql-12"] }
 spargebra = { version = "0.4.5", features = ["sparql-12"] }
