@@ -1,0 +1,36 @@
+[package]
+name = "dolfin-shacl"
+version = "0.1.0"
+edition = "2024"
+description = "SHACL Core + SHACL-AF validation over oxrdf graphs and retox reasoning datasets"
+license = "MIT"
+keywords = ["semantic-web", "rdf", "shacl", "validation", "dolfin"]
+categories = ["compilers", "parsing"]
+homepage = "https://www.dolfin.fr"
+repository = "https://github.com/dolfin-team/dolfin-shacl"
+readme = "README.md"
+
+[lib]
+name = "shacl"
+
+[dependencies]
+oxrdf = { version = "0.3.3", features = ["rdf-12"] }
+# Only for the Turtle parser behind `ShapesGraph::from_turtle`.
+# `rdf-12`: shapes and data graphs with triple terms (`rdf_version "1.2"`, 787).
+oxigraph = { version = "0.5.5", default-features = false, features = ["rdf-12"] }
+# Same pin as retox: numeric and temporal value comparison for range constraints.
+oxsdatatypes = "=0.2.2"
+# sh:pattern; already in the workspace lock through oxigraph/spareval.
+regex = "1"
+rdfs-hierarchy = { version = "0.1.0" }
+dolfin-units = { version = "0.2.0", default-features = false }
+# Rule stratification and NoFixpoint; adapter for `ReasoningDataset`.
+retox = { version = "0.1.0", default-features = false }
+# SHACL-AF: same pins as retox.
+spareval = { version = "0.2.4", features = ["sparql-12"] }
+spargebra = { version = "0.4.5", features = ["sparql-12"] }
+thiserror = "2.0.18"
+
+# nest_node_chain_10k_errs overflows its 2 MiB thread at opt-level 0 (the monorepo builds shacl at 1 too).
+[profile.dev]
+opt-level = 1
